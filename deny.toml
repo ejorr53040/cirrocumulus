@@ -15,7 +15,7 @@ yanked = "deny"
 unmaintained = "all"
 unsound = "all"
 ignore = [
-    { id = "RUSTSEC-2026-0543", reason = "chrono (unmaintained, no fix) comes only via oci-client 0.18, the latest; drop once oci-client drops chrono" },
+    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained, not vulnerable; only oci-client uses it, to parse an image config's created timestamp, and no release of oci-client drops it yet" },
 ]
 
 [licenses]
