@@ -14,7 +14,9 @@ all-features = true
 yanked = "deny"
 unmaintained = "all"
 unsound = "all"
-ignore = []
+ignore = [
+    { id = "RUSTSEC-2026-0543", reason = "chrono (unmaintained, no fix) comes only via oci-client 0.18, the latest; drop once oci-client drops chrono" },
+]
 
 [licenses]
 # Every license must be on this list and compatible with Apache-2.0
