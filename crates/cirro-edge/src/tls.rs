@@ -167,7 +167,10 @@ pub(crate) fn server_config(
     acme: Option<Arc<Acme>>,
     routed: impl Fn(&str) -> bool + Send + Sync + 'static,
 ) -> io::Result<Arc<ServerConfig>> {
-    let mut config = ServerConfig::builder_with_provider(Arc::new(ring::default_provider()))
+    // ring by choice (no aws-lc-rs C build); rustls 0.23.48 deprecates it only for lacking post-quantum kx.
+    #[allow(deprecated)]
+    let provider = ring::default_provider();
+    let mut config = ServerConfig::builder_with_provider(Arc::new(provider))
         .with_safe_default_protocol_versions()
         .map_err(io::Error::other)?
         .with_no_client_auth()

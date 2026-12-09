@@ -494,6 +494,8 @@ fn http_client() -> Result<reqwest::Client, Error> {
 /// reqwest is built without a default TLS provider, so `aws-lc-rs` (C and
 /// cmake) stays out of the build; use `ring`'s. Fails only if a provider is
 /// already installed, which is just as good.
+/// rustls 0.23.48 deprecates ring's provider only for lacking post-quantum key exchange.
+#[allow(deprecated)]
 fn install_ring() {
     let _ = rustls::crypto::ring::default_provider().install_default();
 }
